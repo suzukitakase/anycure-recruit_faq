@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>エニキュア オンライン診療 医師向けよくある質問</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #00B4A6;
+    --teal-light: #E1F7F5;
+    --teal-mid: #5DCEC6;
+    --navy: #1A2E4A;
+    --text: #2D3748;
+    --muted: #718096;
+    --border: #E2E8F0;
+    --bg: #F7FAFB;
+    --white: #FFFFFF;
+    --coral: #F97B6B;
+    --coral-light: #FEF0EE;
+    --gold: #F6AD55;
+    --gold-light: #FFFAF0;
+    --blue: #4299E1;
+    --blue-light: #EBF8FF;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans JP', 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  /* ---- HERO ---- */
+  .hero {
+    background: var(--navy);
+    padding: 60px 40px 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 320px; height: 320px;
+    background: radial-gradient(circle, rgba(0,180,166,0.18) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -60px;
+    width: 240px; height: 240px;
+    background: radial-gradient(circle, rgba(0,180,166,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(0,180,166,0.2);
+    color: var(--teal-mid);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    padding: 4px 14px;
+    border-radius: 20px;
+    border: 1px solid rgba(0,180,166,0.3);
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin-bottom: 12px;
+    letter-spacing: -0.3px;
+  }
+  .hero h1 span {
+    color: var(--teal-mid);
+  }
+  .hero p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    max-width: 540px;
+    margin: 0 auto;
+  }
+
+  /* ---- NOTICE BANNER ---- */
+  .notice {
+    background: var(--gold-light);
+    border-left: 4px solid var(--gold);
+    padding: 14px 24px;
+    margin: 32px auto;
+    max-width: 860px;
+    border-radius: 0 8px 8px 0;
+    font-size: 13.5px;
+    color: #744210;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .notice-icon {
+    width: 20px; height: 20px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 11px;
+    color: #fff;
+    font-weight: 700;
+  }
+
+  /* ---- LAYOUT ---- */
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* ---- CATEGORY TABS ---- */
+  .category-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 32px 0 40px;
+  }
+  .cat-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 24px;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    border: 1.5px solid var(--border);
+    color: var(--muted);
+    background: var(--white);
+    transition: all 0.15s;
+    cursor: pointer;
+  }
+  .cat-pill:hover, .cat-pill.active {
+    border-color: var(--teal);
+    color: var(--teal);
+    background: var(--teal-light);
+  }
+  .cat-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+  }
+
+  /* ---- SECTION ---- */
+  .section {
+    margin-bottom: 52px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--teal-light);
+  }
+  .section-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .section-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* ---- FAQ ITEMS ---- */
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .faq-item {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: box-shadow 0.15s;
+  }
+  .faq-item:hover {
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .faq-q {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 18px 20px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .faq-q-badge {
+    width: 28px; height: 28px;
+    background: var(--teal);
+    color: white;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .faq-q-text {
+    font-size: 14.5px;
+    font-weight: 500;
+    color: var(--navy);
+    flex: 1;
+    line-height: 1.5;
+  }
+  .faq-toggle {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: var(--bg);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.2s, background 0.15s;
+    margin-top: 2px;
+  }
+  .faq-toggle svg {
+    width: 12px; height: 12px;
+    stroke: var(--muted);
+    transition: transform 0.2s;
+  }
+  .faq-item.open .faq-toggle {
+    background: var(--teal-light);
+  }
+  .faq-item.open .faq-toggle svg {
+    transform: rotate(180deg);
+    stroke: var(--teal);
+  }
+  .faq-a {
+    display: none;
+    padding: 0 20px 20px 60px;
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.8;
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+  }
+  .faq-item.open .faq-a {
+    display: block;
+  }
+  .faq-a strong {
+    color: var(--navy);
+  }
+
+  /* ---- HIGHLIGHT TAGS ---- */
+  .tag {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    margin: 2px 3px 2px 0;
+  }
+  .tag-teal { background: var(--teal-light); color: #00796b; }
+  .tag-coral { background: var(--coral-light); color: #c53030; }
+  .tag-blue { background: var(--blue-light); color: #2b6cb0; }
+  .tag-gold { background: var(--gold-light); color: #744210; }
+
+  /* ---- HIGHLIGHT BOX ---- */
+  .highlight-box {
+    background: var(--teal-light);
+    border: 1px solid rgba(0,180,166,0.25);
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-size: 13.5px;
+    color: #005f5a;
+    margin-top: 10px;
+    line-height: 1.7;
+  }
+  .highlight-box.coral {
+    background: var(--coral-light);
+    border-color: rgba(249,123,107,0.25);
+    color: #7b2119;
+  }
+  .highlight-box.gold {
+    background: var(--gold-light);
+    border-color: rgba(246,173,85,0.3);
+    color: #744210;
+  }
+
+  /* ---- SALARY TEASER ---- */
+  .salary-card {
+    background: linear-gradient(135deg, var(--navy) 0%, #243B55 100%);
+    border-radius: 14px;
+    padding: 28px 28px;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .salary-card::after {
+    content: '¥';
+    position: absolute;
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 96px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.04);
+    line-height: 1;
+  }
+  .salary-icon-wrap {
+    width: 56px; height: 56px;
+    background: rgba(0,180,166,0.2);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+    flex-shrink: 0;
+  }
+  .salary-body h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .salary-body p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.6;
+    max-width: 500px;
+  }
+  .salary-body .cta {
+    display: inline-block;
+    margin-top: 12px;
+    background: var(--teal);
+    color: white;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 7px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+  }
+
+  /* ---- CTA BOTTOM ---- */
+  .bottom-cta {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    text-align: center;
+    margin-top: 48px;
+  }
+  .bottom-cta h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .bottom-cta p {
+    font-size: 13.5px;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+  .btn-primary {
+    display: inline-block;
+    background: var(--teal);
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 13px 36px;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: opacity 0.15s;
+  }
+  .btn-primary:hover { opacity: 0.88; }
+
+  /* ---- TABLE STYLE ---- */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    margin-top: 8px;
+  }
+  .data-table th {
+    background: var(--teal-light);
+    color: #00796b;
+    font-weight: 600;
+    padding: 9px 14px;
+    text-align: left;
+    border-bottom: 2px solid rgba(0,180,166,0.2);
+    font-size: 12.5px;
+  }
+  .data-table td {
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+  }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:hover td { background: var(--bg); }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 600px) {
+    .hero { padding: 40px 20px 36px; }
+    .hero h1 { font-size: 22px; }
+    .container { padding: 0 16px 60px; }
+    .salary-card { flex-direction: column; gap: 14px; }
+    .salary-card::after { display: none; }
+    .faq-a { padding-left: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Doctor FAQ</div>
+  <h1>エニキュア<span> オンライン診療</span><br>医師向けよくある質問</h1>
+  <p>ご応募・ご検討中の先生からよくいただく質問をまとめました。<br>詳細は面接でも丁寧にご説明いたします。</p>
+</div>
+
+<!-- NOTICE -->
+<div class="container">
+  <div class="notice">
+    <div class="notice-icon">!</div>
+    <div>給与の詳細（単価・想定時給等）は<strong>面接にてご案内</strong>しております。まずはお気軽にご応募ください。</div>
+  </div>
+
+  <!-- NAV PILLS -->
+  <div class="category-nav">
+    <a class="cat-pill" href="#shift"><span class="cat-dot" style="background:#00B4A6"></span>シフト・勤務</a>
+    <a class="cat-pill" href="#patient"><span class="cat-dot" style="background:#4299E1"></span>患者像・診察</a>
+    <a class="cat-pill" href="#system"><span class="cat-dot" style="background:#9F7AEA"></span>業務・システム</a>
+    <a class="cat-pill" href="#eligibility"><span class="cat-dot" style="background:#F97B6B"></span>応募資格</a>
+    <a class="cat-pill" href="#salary"><span class="cat-dot" style="background:#F6AD55"></span>給与について</a>
+  </div>
+
+
+  <!-- ===================== -->
+  <!-- SECTION 1: シフト      -->
+  <!-- ===================== -->
+  <div class="section" id="shift">
+    <div class="section-header">
+      <div class="section-icon" style="background:#E1F7F5;">🗓</div>
+      <div>
+        <div class="section-title">シフト・勤務形態</div>
+        <div class="section-sub">働き方の自由度について</div>
+      </div>
+    </div>
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggle(this)">
+          <div class="faq-q-badge">Q</div>
+          <div class="faq-q-text">シフトは曜日・時間を固定する必要がありますか？</div>
+          <div class="faq-toggle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div>
+        </div>
+        <div class="faq-a">
+          <strong>固定シフトは一切ありません。</strong>曜日・時間帯の固定なし、最低勤務時間の条件もありません。<br>
+          シフトの事前提出義務もなく、提出・削除は自由です。<strong>最短で当日</strong>からの勤務申請も可能です。
+          <div class="highlight-box" style="margin-top:12px;">
+            <span class="tag tag-teal">20分単位</span>で枠を入れられるので、他の勤務との隙間時間も有効活用できます。
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggle(this)">
+          <div class="faq-q-badge">Q</div>
+          <div class="faq-q-text">営業時間はいつですか？何時から何時まで診察できますか？</div>
+          <div class="faq-toggle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div>
+        </div>
+        <div class="faq-a">
+          営業時間は<strong>毎日8時〜24時</strong>です（365日対応）。<br>
+          仕事帰りの受診が最も人気のため、夜間の診察ニーズが特に高くなっています。常勤先やバイト先終わりの勤務も大歓迎です。
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggle(this)">
+          <div class="faq-q-badge">Q</div>
+          <div class="faq-q-text">1回の診察にかかる時間はどのくらいですか？</div>
+          <div class="faq-toggle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div>
+        </div>
+        <div class="faq-a">
+          <span class="tag tag-teal">初診：20分 / 回</span>
+          <span class="tag tag-blue">再診：5分 または 10分 / 回</span><br><br>
+          まずは初診20分・再診10分からスタートしていただき、業務に慣れてきたら初診20分・再診5分へ移行する流れが一般的です。
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggle(this)">
+          <div class="faq-q-badge">Q</div>
+          <div class="faq-q-text">常勤・他のバイトと掛け持ちできますか？</div>
+          <div class="faq-toggle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div>
+        </div>
+        <div class="faq-a">
+          もちろんです。常勤先や他のアルバイトとの掛け持ちを歓迎しています。<br>
+          シフトに制限がないため、<strong>空いた時間にだけ入る</strong>ことが可能です。産休・育休中の先生も多数ご活躍中です。
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ===================== -->
+  <!-- SECTION 2: 患者        -->
+  <!-- ===================== -->
+  <div class="section" id="patient">
+    <div class="section-header">
+      <div class="section-icon" style="background:#EBF8FF;">🏥</div>
+      <div>
+        <div class="section-title">患者像・診察内容</div>
+        <div class="section-sub">どんな患者さんが来るの？</div>
+      </div>
+    </div>
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggle(this)">
+          <div class="faq-q-badge">Q</div>
+          <div class="faq-q-text">患者の重症度はどのくらいですか？</div>
+          <div class="faq-toggle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div>
+        </div>
+        <div class="faq-a">
+          <table class="data-table">
+            <tr><th>重症度</th><th>割合</th><th>主な対応</th></tr>
+            <tr><td><strong>軽症</strong>（処方程度）</td><td>65%</td><td>通常のオンライン診察</td></tr>
+            <tr><td><strong>中等症</strong>（休職調整など）</td><td>34%</td><td>書類対応・継続診療</td></tr>
+            <tr><td><strong>重症</strong></td><td>1%以下</td><td>対面診療を案内</td></tr>
+          </table>
+          <div class="highlight-box" style="margin-top:12px;">
+            20〜40代の働く世代が中心で、<strong>適応障害・うつ病が約73%</strong>を占めます。
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggle(this)">
+          <div class="faq-q-badge">Q</div>
+          <div class="faq-q-text">希死念慮・自傷行為のある患者が来た場合はどうなりますか？</div>
+          <div class="faq-toggle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div>
+        </div>
+        <div class="faq-a">
+          希死念慮・自傷行為など<strong>オンライン診療に適さない問診の患者様は予約できない仕組み</strong>になっています。<br><br>
+          万が一そのような状況が生じた場合は、
+          <ul style="margin:8px 0 0 18px;font-size:13.5px;line-height:1.9;">
+            <li>24時間緊急連絡先（厚生労働省）</li>
+            <li>提携医院</li>
+            <li>系列クリニック</li>
+          </ul>
+          へ案内するサポート体制が整っています。
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggle(this)">
+          <div class="faq-q-badge">Q</div>
+          <div class="faq-q-text">処方日数の制限はありますか？</div>
+          <div class="faq-toggle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div>
+        </div>
+        <div class="faq-a">
+          処方日数の制限については、<strong>面接時に詳しくご説明</strong>いたします。オンライン診療の規制・ガイドラインに準拠した運用をしています。
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggle(this)">
+          <div class="faq-q-badge">Q</div>
+          <div class="faq-q-text">向精神薬は処方できますか？</div>
+          <div class="faq-toggle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div>
+        </div>
+        <div class="faq-a">
+          向精神薬の処方可否・条件については<strong>面接時にご説明</strong>いたします。先生の資格・経験によっても異なる場合がありますので、ぜひご相談ください。
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ===================== -->
+  <!-- SECTION 3: 業務・システム -->
+  <!-- ===================== -->
+  <div class="section" id="system">
+    <div class="section-header">
+      <div class="section-icon" style="background:#FAF5FF;">💻</div>
+      <div>
+        <div class="section-title">業務内容・システム</div>
+        <div class="section-sub">実際の診察環境について</div>
+      </div>
+    </div>
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggle(this)">
+          <div class="faq-q-badge">Q</div>
+          <div class="faq-q-text">カルテ入力は自分でしなければいけませんか？</div>
+          <div class="faq-toggle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div>
+        </div>
+        <div class="faq-a">
+          エニキュアは「<strong>話すだけの診察</strong>」を実現しています。AIカルテシステムにより、カルテ入力・書類作成など<strong>診察以外の煩雑な業務は最小化</strong>されています。<br><br>
+          先生に集中していただきたいのは、患者さんとの対話のみです。
+          <div class="highlight-box" style="margin-top:12px;">
+            自社開発のAIカルテを使用。院内オペレーションを音声だけで完結する仕組みを構築中です。
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggle(this)">
+          <div class="faq-q-badge">Q</div>
+          <div class="faq-q-text">外出先でも診察できますか？</div>
+          <div class="faq-toggle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div>
+        </div>
+        <div class="faq-a">
+          原則として、<strong>自宅等のプライバシーとセキュリティが確保された環境</strong>での診察をお願いしています。外出先や公共の場での診察はご遠慮ください。
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggle(this)">
+          <div class="faq-q-badge">Q</div>
+          <div class="faq-q-text">困ったときのサポート体制はありますか？</div>
+          <div class="faq-toggle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div>
+        </div>
+        <div class="faq-a">
+          精神科専門医・精神保健指定医が統括医師として在籍しており、困難ケースの相談が可能です。また、システムの使いづらさ・患者からの質問・トラブル対応もサポートしています。<br><br>
+          <span class="tag tag-teal">統括医師によるバックアップ</span>
+          <span class="tag tag-teal">トラブル対応サポート</span>
+          <span class="tag tag-teal">医学情報参照サポート</span>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggle(this)">
+          <div class="faq-q-badge">Q</div>
+          <div class="faq-q-text">書類（診断書・紹介状等）の作成は必要ですか？</div>
+          <div class="faq-toggle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div>
+        </div>
+        <div class="faq-a">
+          診断書・休職証明書などの書類作成が生じる場合もありますが（中等症患者の34%が休職調整が必要）、<strong>診察以外の面倒な業務は極力削減</strong>する体制をとっています。詳細は面接でご確認ください。
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ===================== -->
+  <!-- SECTION 4: 応募資格    -->
+  <!-- ===================== -->
+  <div class="section" id="eligibility">
+    <div class="section-header">
+      <div class="section-icon" style="background:#FEF0EE;">👨‍⚕️</div>
+      <div>
+        <div class="section-title">応募資格・条件</div>
+        <div class="section-sub">どんな先生が対象ですか？</div>
+      </div>
+    </div>
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggle(this)">
+          <div class="faq-q-badge">Q</div>
+          <div class="faq-q-text">応募に必要な資格・経験は何ですか？</div>
+          <div class="faq-toggle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div>
+        </div>
+        <div class="faq-a">
+          下記いずれかの資格・経験をお持ちの先生が対象です。<br><br>
+          <span class="tag tag-coral">精神科専門医</span>
+          <span class="tag tag-coral">精神保健指定医</span>
+          <span class="tag tag-coral">精神科専攻医</span><br><br>
+          現在222名の医師が参加する、<strong>日本一のオンライン診療グループ</strong>です。
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggle(this)">
+          <div class="faq-q-badge">Q</div>
+          <div class="faq-q-text">専攻医でも応募できますか？</div>
+          <div class="faq-toggle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div>
+        </div>
+        <div class="faq-a">
+          はい、精神科専攻医の先生もご応募いただけます。患者層は<strong>軽症〜中等症が中心</strong>のため、外来経験を積みたい先生にも最適な環境です。
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggle(this)">
+          <div class="faq-q-badge">Q</div>
+          <div class="faq-q-text">産休・育休中でも働けますか？</div>
+          <div class="faq-toggle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div>
+        </div>
+        <div class="faq-a">
+          もちろんです。オンライン診療は<strong>自宅から隙間時間に勤務可能</strong>なため、産休・育休中の先生に特に好評です。シフト自由・最短20分単位で入れるので、育児の合間にも無理なく続けられます。
+          <div class="highlight-box" style="margin-top:12px;">
+            育休・産休中の先生が多数活躍中です。
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ===================== -->
+  <!-- SECTION 5: 給与        -->
+  <!-- ===================== -->
+  <div class="section" id="salary">
+    <div class="section-header">
+      <div class="section-icon" style="background:#FFFAF0;">💰</div>
+      <div>
+        <div class="section-title">給与について</div>
+        <div class="section-sub">報酬の仕組みについて</div>
+      </div>
+    </div>
+
+    <div class="salary-card">
+      <div class="salary-icon-wrap">💴</div>
+      <div class="salary-body">
+        <h3>給与の詳細は面接にてご案内します</h3>
+        <p>報酬体系は「診察件数報酬＋待機時給」の組み合わせ制です。経験・資格・勤務スタイルによって最適なプランをご提案します。具体的な単価・想定時給は、面接の場で丁寧にご説明いたします。</p>
+        <a href="#apply" class="cta">面接を申し込む →</a>
+      </div>
+    </div>
+
+    <div class="faq-list" style="margin-top:16px;">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggle(this)">
+          <div class="faq-q-badge">Q</div>
+          <div class="faq-q-text">給与アップの条件はありますか？</div>
+          <div class="faq-toggle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div>
+        </div>
+        <div class="faq-a">
+          はい。以下の条件を満たすと<strong>報酬アップ</strong>が適用されます。<br><br>
+          <span class="tag tag-teal">成果ボーナス</span> 再診率が一定の基準をクリアした場合<br>
+          <span class="tag tag-blue">シナジーボーナス</span> 当院の対面診療拠点で勤務されている場合（非常勤可）<br><br>
+          具体的な基準・金額は面接にてご説明します。
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggle(this)">
+          <div class="faq-q-badge">Q</div>
+          <div class="faq-q-text">報酬の仕組みを教えてください（概要だけでも）</div>
+          <div class="faq-toggle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div>
+        </div>
+        <div class="faq-a">
+          報酬は大きく<strong>「診察件数報酬」＋「待機時給」</strong>の組み合わせです。<br><br>
+          診察件数に応じた報酬のほか、患者を待機している時間にも時給が発生します。初診・再診の時間設定（20分/10分 or 20分/5分）によって報酬パターンが変わります。<br><br>
+          <div class="highlight-box gold">
+            具体的な単価・想定時給・ボーナス基準はすべて<strong>面接時にご案内</strong>いたします。
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- BOTTOM CTA -->
+  <div class="bottom-cta" id="apply">
+    <h3>まずはお気軽にご応募ください</h3>
+    <p>面接でご不明な点もすべてお答えします。選考への影響はありません。</p>
+    <a href="https://anycure.jp" class="btn-primary">応募フォームへ</a>
+  </div>
+
+</div><!-- /container -->
+
+<script>
+function toggle(el) {
+  const item = el.closest('.faq-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+document.querySelectorAll('.cat-pill').forEach(pill => {
+  pill.addEventListener('click', function(e) {
+    document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
