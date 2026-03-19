@@ -407,6 +407,96 @@
   .data-table tr:last-child td { border-bottom: none; }
   .data-table tr:hover td { background: var(--bg); }
 
+  .tab-switcher {
+    display: flex;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 4px;
+    margin: 28px 0 0;
+    gap: 4px;
+  }
+  .tab-btn {
+    flex: 1;
+    padding: 10px 8px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: all 0.18s;
+    text-align: center;
+    line-height: 1.4;
+  }
+  .tab-btn.active {
+    background: var(--navy);
+    color: white;
+  }
+  .tab-btn:not(.active):hover {
+    background: var(--bg);
+    color: var(--navy);
+  }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* ---- CLINIC LIST ---- */
+  .clinic-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 10px 0;
+  }
+  .clinic-badge {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--navy);
+    font-weight: 500;
+  }
+  .clinic-badge.coming {
+    border-style: dashed;
+    color: var(--muted);
+    font-weight: 400;
+  }
+  .clinic-badge .badge-date {
+    display: block;
+    font-size: 11px;
+    color: var(--teal);
+    font-weight: 500;
+    margin-top: 2px;
+  }
+
+  /* ---- MERIT LIST ---- */
+  .merit-list {
+    list-style: none;
+    margin: 8px 0 0;
+  }
+  .merit-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+  .merit-list li:last-child { border-bottom: none; }
+  .merit-dot {
+    width: 20px; height: 20px;
+    background: var(--teal);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-size: 10px;
+    color: white;
+    font-weight: 700;
+  }
+
   /* ---- RESPONSIVE ---- */
   @media (max-width: 600px) {
     .hero { padding: 40px 20px 36px; }
@@ -423,8 +513,8 @@
 <!-- HERO -->
 <div class="hero">
   <div class="hero-badge">Doctor FAQ</div>
-  <h1>エニキュア<span> オンライン診療</span><br>医師向けよくある質問</h1>
-  <p>ご応募・ご検討中の先生からよくいただく質問をまとめました。<br>詳細は面接でも丁寧にご説明いたします。</p>
+  <h1>医師向け<span>よくある質問</span></h1>
+  <p>オンライン診療「エニキュア」・対面クリニック、それぞれの<br>よくある質問をまとめました。詳細は面接でも丁寧にご説明いたします。</p>
 </div>
 
 <!-- NOTICE -->
@@ -433,6 +523,18 @@
     <div class="notice-icon">!</div>
     <div>給与の詳細（単価・想定時給等）は<strong>面接にてご案内</strong>しております。まずはお気軽にご応募ください。</div>
   </div>
+
+  <!-- TAB SWITCHER -->
+  <div class="tab-switcher">
+    <button class="tab-btn active" onclick="switchTab('online', this)">🖥 オンライン診療「エニキュア」</button>
+    <button class="tab-btn" onclick="switchTab('clinic', this)">🏥 対面クリニック</button>
+    <button class="tab-btn" onclick="switchTab('hybrid', this)">🔄 オンライン×対面</button>
+  </div>
+
+  <!-- ======================== -->
+  <!-- TAB: オンライン診療        -->
+  <!-- ======================== -->
+  <div id="tab-online" class="tab-content active">
 
   <!-- NAV PILLS -->
   <div class="category-nav">
@@ -719,7 +821,6 @@
       <div class="salary-body">
         <h3>給与の詳細は面接にてご案内します</h3>
         <p>報酬体系は「診察件数報酬＋待機時給」の組み合わせ制です。経験・資格・勤務スタイルによって最適なプランをご提案します。具体的な単価・想定時給は、面接の場で丁寧にご説明いたします。</p>
-        <a href="javascript:history.back()" class="cta">← LINEに戻って面接を申し込む</a>
       </div>
     </div>
 
@@ -731,9 +832,7 @@
           <div class="faq-toggle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div>
         </div>
         <div class="faq-a">
-          一定の条件を満たすと<strong>報酬アップ</strong>が適用される仕組みがあります。<br><br>
-          <span class="tag tag-blue">シナジーボーナス</span> 当院の対面診療拠点でもお働きいただくことで、ボーナスが発生します（非常勤可）。<br><br>
-          ※いずれも一定の条件を満たす必要があります。詳細は面接にてご説明します。
+          一定の条件を満たすと<strong>報酬アップ</strong>が適用される仕組みがあります。詳細は面接にてご説明します。
         </div>
       </div>
 
@@ -745,7 +844,7 @@
         </div>
         <div class="faq-a">
           報酬は大きく<strong>「診察件数報酬」＋「待機時給」</strong>の組み合わせです。<br><br>
-          診察件数に応じた報酬のほか、患者を待機している時間にも時給が発生します。初診・再診の時間設定（20分/10分 or 20分/5分）によって報酬パターンが変わります。<br><br>
+          診察件数に応じた報酬のほか、患者を待機している時間にも時給が発生します。
           <div class="highlight-box gold">
             具体的な単価・想定時給・ボーナス基準はすべて<strong>面接時にご案内</strong>いたします。
           </div>
@@ -757,10 +856,265 @@
 
   <!-- BOTTOM CTA -->
   <div class="bottom-cta" id="apply">
-    <h3>まずはお気軽にご応募ください</h3>
-    <p>面接でご不明な点もすべてお答えします。選考への影響はありません。</p>
-    <a href="https://anycure.jp" class="btn-primary">応募フォームへ</a>
+    <h3>エニキュアについてもっと知る</h3>
+    <p>患者様向けサービスの詳細はこちらからご確認いただけます。</p>
+    <a href="https://anycure.jp" class="btn-primary" target="_blank">エニキュアのサービスHPはこちら</a>
   </div>
+
+  </div><!-- /tab-online -->
+
+
+  <!-- ======================== -->
+  <!-- TAB: 対面クリニック        -->
+  <!-- ======================== -->
+  <div id="tab-clinic" class="tab-content">
+
+  <div class="category-nav" style="margin-top:32px;">
+    <a class="cat-pill" href="#c-basic"><span class="cat-dot" style="background:#F97B6B"></span>クリニック情報</a>
+    <a class="cat-pill" href="#c-shift"><span class="cat-dot" style="background:#00B4A6"></span>勤務・シフト</a>
+    <a class="cat-pill" href="#c-system"><span class="cat-dot" style="background:#9F7AEA"></span>業務・システム</a>
+    <a class="cat-pill" href="#c-salary"><span class="cat-dot" style="background:#F6AD55"></span>給与について</a>
+  </div>
+
+  <!-- クリニック基本情報 -->
+  <div class="section" id="c-basic">
+    <div class="section-header">
+      <div class="section-icon" style="background:#FEF0EE;">🏥</div>
+      <div>
+        <div class="section-title">クリニック基本情報</div>
+        <div class="section-sub">どんなクリニックですか？</div>
+      </div>
+    </div>
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggle(this)">
+          <div class="faq-q-badge">Q</div>
+          <div class="faq-q-text">どこにクリニックがありますか？</div>
+          <div class="faq-toggle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div>
+        </div>
+        <div class="faq-a">
+          現在展開中のクリニックは以下の通りです。<br><br>
+          <div class="clinic-list">
+            <div class="clinic-badge">恵比寿駅前メンタルクリニック</div>
+            <div class="clinic-badge">四条烏丸駅前メンタルクリニック</div>
+            <div class="clinic-badge">池袋駅前こころとからだのクリニック</div>
+            <div class="clinic-badge">浦和ガーデンこころのクリニック</div>
+            <div class="clinic-badge">アウルクリニック<br><span style="font-size:11px;color:var(--muted)">大阪・提携</span></div>
+          </div>
+          <div class="highlight-box" style="margin-top:14px;">
+            <strong>今後の開設予定</strong><br>
+            <div class="clinic-list" style="margin-top:8px;">
+              <div class="clinic-badge coming">大阪天王寺<span class="badge-date">2026年4月開院</span></div>
+              <div class="clinic-badge coming">福岡天神<span class="badge-date">2026年5月開院</span></div>
+              <div class="clinic-badge coming">都内<span class="badge-date">2026年6〜7月予定</span></div>
+              <div class="clinic-badge coming">名古屋<span class="badge-date">2027年4月予定</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggle(this)">
+          <div class="faq-q-badge">Q</div>
+          <div class="faq-q-text">どんな患者さんが来ますか？</div>
+          <div class="faq-toggle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div>
+        </div>
+        <div class="faq-a">
+          20〜40代の働く方が中心の駅前クリニックです。仕事終わりや休日に来院される、<strong>神経症圏の若い患者さん</strong>がメインになります。重症例は少なく、外来診療を安定して積める環境です。
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 勤務・シフト -->
+  <div class="section" id="c-shift">
+    <div class="section-header">
+      <div class="section-icon" style="background:#E1F7F5;">🗓</div>
+      <div>
+        <div class="section-title">勤務・シフト</div>
+        <div class="section-sub">働き方について</div>
+      </div>
+    </div>
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggle(this)">
+          <div class="faq-q-badge">Q</div>
+          <div class="faq-q-text">勤務日・時間帯はどうなっていますか？</div>
+          <div class="faq-toggle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div>
+        </div>
+        <div class="faq-a">
+          月〜日・10:00〜19:00（祝日含む）での運営です。<strong>勤務曜日・時間帯は応相談</strong>で、クリニックごと・曜日ごとに診察時間が異なります。
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggle(this)">
+          <div class="faq-q-badge">Q</div>
+          <div class="faq-q-text">常勤・非常勤どちらで働けますか？</div>
+          <div class="faq-toggle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div>
+        </div>
+        <div class="faq-a">
+          <span class="tag tag-teal">常勤</span><span class="tag tag-blue">非常勤</span> どちらも募集しています。<br><br>
+          常勤の場合は<strong>週3日以上・週21時間（診察時間）以上</strong>が目安です。曜日・時間帯は相談可能です。
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggle(this)">
+          <div class="faq-q-badge">Q</div>
+          <div class="faq-q-text">1日の外来件数はどのくらいですか？</div>
+          <div class="faq-toggle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div>
+        </div>
+        <div class="faq-a">
+          1日あたり<strong>40〜60名</strong>、1時間あたり3〜10名程度です。
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggle(this)">
+          <div class="faq-q-badge">Q</div>
+          <div class="faq-q-text">福利厚生はありますか？</div>
+          <div class="faq-toggle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div>
+        </div>
+        <div class="faq-a">
+          駐車場・学会手当などは相談可能です。<br>
+          休日は<strong>年末年始（12/29〜1/3）・夏季休暇4日・ゴールデンウィーク</strong>があります。
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 業務・システム -->
+  <div class="section" id="c-system">
+    <div class="section-header">
+      <div class="section-icon" style="background:#FAF5FF;">💻</div>
+      <div>
+        <div class="section-title">業務・システム</div>
+        <div class="section-sub">実際の診察環境について</div>
+      </div>
+    </div>
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggle(this)">
+          <div class="faq-q-badge">Q</div>
+          <div class="faq-q-text">カルテはどんなシステムですか？</div>
+          <div class="faq-toggle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div>
+        </div>
+        <div class="faq-a">
+          精神科外来に必要な機能だけに絞った、<strong>使いやすい独自カルテ</strong>を使用しています。セキュリティも完備しており、臨床を最大限サポートする設計です。<br><br>
+          現在、AIによるカルテ・オーダー・書類の自動作成システムを開発中で、今後さらに業務負担を軽減していく予定です。
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 給与 -->
+  <div class="section" id="c-salary">
+    <div class="section-header">
+      <div class="section-icon" style="background:#FFFAF0;">💰</div>
+      <div>
+        <div class="section-title">給与について</div>
+        <div class="section-sub">報酬の仕組みについて</div>
+      </div>
+    </div>
+
+    <div class="salary-card">
+      <div class="salary-icon-wrap">💴</div>
+      <div class="salary-body">
+        <h3>給与の詳細は面接にてご案内します</h3>
+        <p>常勤・非常勤、資格（指定医・非指定医）、勤務日数・時間によって異なります。まずはお気軽にご応募ください。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-cta">
+    <h3>エニキュアについてもっと知る</h3>
+    <p>患者様向けサービスの詳細はこちらからご確認いただけます。</p>
+    <a href="https://anycure.jp" class="btn-primary" target="_blank">エニキュアのサービスHPはこちら</a>
+  </div>
+
+  </div><!-- /tab-clinic -->
+
+
+  <!-- ======================== -->
+  <!-- TAB: オンライン×対面       -->
+  <!-- ======================== -->
+  <div id="tab-hybrid" class="tab-content">
+
+  <div style="margin-top:32px;">
+    <div class="section-header">
+      <div class="section-icon" style="background:#E1F7F5;">🔄</div>
+      <div>
+        <div class="section-title">オンライン×対面の働き方</div>
+        <div class="section-sub">2つを組み合わせた新しい働き方</div>
+      </div>
+    </div>
+
+    <div class="highlight-box" style="margin-bottom:24px;font-size:14px;line-height:1.9;">
+      エニキュアでは、対面クリニックとオンライン診療を<strong>組み合わせた働き方</strong>が可能です。<br>
+      対面での外来経験を積みながら、隙間時間にオンライン診療も担当できます。
+    </div>
+
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggle(this)">
+          <div class="faq-q-badge">Q</div>
+          <div class="faq-q-text">対面クリニックとオンライン診療を掛け持ちできますか？</div>
+          <div class="faq-toggle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div>
+        </div>
+        <div class="faq-a">
+          はい、可能です。ただし<strong>対面勤務中は対面診察に専念</strong>していただきます。オンライン診療はオンライン専任の医師が対応するため、掛け持ちは任意です。<br><br>
+          オンライン診療は場所・時間自由・単価制で<strong>別途報酬</strong>をお支払いします。また既存患者で状態が安定している場合などは、先生のご判断でオンライン移行も可能です。
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggle(this)">
+          <div class="faq-q-badge">Q</div>
+          <div class="faq-q-text">両方やるとどんなメリットがありますか？</div>
+          <div class="faq-toggle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div>
+        </div>
+        <div class="faq-a">
+          <ul class="merit-list">
+            <li><span class="merit-dot">✓</span>対面では腰を据えて外来診療の経験を積める</li>
+            <li><span class="merit-dot">✓</span>オンラインを掛け持ちすることで、隙間時間にも収入を得られる</li>
+            <li><span class="merit-dot">✓</span>対面×オンラインで幅広い患者層を経験できる</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggle(this)">
+          <div class="faq-q-badge">Q</div>
+          <div class="faq-q-text">こんな先生におすすめですか？</div>
+          <div class="faq-toggle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div>
+        </div>
+        <div class="faq-a">
+          <ul class="merit-list">
+            <li><span class="merit-dot">👨‍⚕️</span>常勤は対面クリニック、隙間時間にオンラインも掛け持ちしたい先生</li>
+            <li><span class="merit-dot">👨‍⚕️</span>対面での診察経験を積みながら、オンラインでも収入を増やしたい先生</li>
+            <li><span class="merit-dot">👨‍⚕️</span>将来的に独立・開業を見据えて、外来経営を学びたい先生</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="bottom-cta" style="margin-top:40px;">
+    <h3>エニキュアについてもっと知る</h3>
+    <p>患者様向けサービスの詳細はこちらからご確認いただけます。</p>
+    <a href="https://anycure.jp" class="btn-primary" target="_blank">エニキュアのサービスHPはこちら</a>
+  </div>
+
+  </div><!-- /tab-hybrid -->
 
 </div><!-- /container -->
 
@@ -777,6 +1131,13 @@ document.querySelectorAll('.cat-pill').forEach(pill => {
     this.classList.add('active');
   });
 });
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
 </script>
 </body>
 </html>
